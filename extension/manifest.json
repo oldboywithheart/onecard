@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Ванкард",
+  "version": "0.3.0",
+  "description": "Сворачивает варианты одной модели на Ozon и Wildberries.",
+  "icons": {"16":"icons/16.png","32":"icons/32.png","48":"icons/48.png","128":"icons/128.png"},
+  "content_scripts": [{
+    "matches": ["https://www.ozon.ru/*", "https://ozon.ru/*"],
+    "js": ["model.js", "ozon.js", "layout.js", "catalog.js"],
+    "css": ["catalog.css"]
+  }, {
+    "matches": ["https://www.wildberries.ru/*", "https://wildberries.ru/*"],
+    "run_at": "document_start",
+    "js": ["wb-families.js"]
+  }, {
+    "matches": ["https://www.wildberries.ru/*", "https://wildberries.ru/*"],
+    "run_at": "document_start",
+    "world": "MAIN",
+    "js": ["wb-listing.js"]
+  }, {
+    "matches": ["https://www.wildberries.ru/*", "https://wildberries.ru/*"],
+    "js": ["catalog.js"],
+    "css": ["catalog.css"]
+  }]
+}
